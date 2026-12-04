@@ -79,17 +79,18 @@ const videos: StoryItem[] = [
  {id:"crVHSBNL_6Y",poster:media.home.poster,title:"International patient story"},
  {id:"GZax5ImXzMg",poster:media["body-glow"].poster,title:"Body Glow patient story"},
  {id:"c8ceEoQi1lU",poster:media["glow-hub"].poster,title:"Glow Hub patient story"}
-];return 
-
+];
 const quoteTouch = useRef<{ x: number; y: number } | null>(null);
-<>
+return (<>
 <section className="lx-hero"><img src="/media/home/hero-redesign.webp" alt="" aria-hidden="true" fetchPriority="high" width="1536" height="1024"/><div className="lx-container lx-hero-copy"><span className="lx-eyebrow">International Patient Care</span><h1>Hair. Skin. Weight Care.<br/>Planned Around You.</h1><p>Explore hair transplantation, skin treatments and doctor-supervised weight management in India.</p><a className="lx-button" href={site.phoneHref}>Connect With Our Care Team <ArrowRight size={18} aria-hidden="true"/></a></div></section>
 <section className="lx-section"><div className="lx-container"><h2 className="lx-title">Expertise. Coordination. Personalised Care.</h2><div className="lx-three">{expertise.map(e=><article className="lx-card lx-expertise" key={e.title}><e.icon size={29} strokeWidth={1.5} aria-hidden="true"/><h3>{e.title}</h3><p>{e.text}</p></article>)}</div></div></section>
 <section className="lx-section lx-treatment-section"><div className="lx-container"><h2 className="lx-title">Your Treatment Focus. Our Expertise.</h2><div className="lx-three">{treatments.map(t=><article className="lx-treatment" key={t.title}><img src={t.image} alt={`${t.title} care at Kolors Luxe`} width="600" height="360" loading="lazy"/><div><h3>{t.title}</h3><p>{t.text}</p><Link to={t.href}>Learn More <ArrowRight size={15} aria-hidden="true"/></Link></div></article>)}</div></div></section>
 <section className="lx-section lx-tint"><div className="lx-container"><div className="lx-heading"><h2>International Treatment Plans in India,<br/>Structured for Your Travel Schedule.</h2><p>Flexible treatment planning for international patients, with clear scheduling, travel coordination and ongoing care support.</p></div><div className="lx-four">{plans.map(p=><article className="lx-card" key={p.title}><div className="lx-icon-title"><CalendarDays size={23} aria-hidden="true"/><h3>{p.title}</h3></div><p>{p.text}</p></article>)}</div><div className="lx-four lx-support">{support.map(s=><article key={s.title}><s.icon size={25} aria-hidden="true"/><div><h3>{s.title}</h3><p>{s.text}</p></div></article>)}</div><p className="lx-plan-note">Treatment suitability and scheduling are confirmed following consultation.</p><div className="lx-centre lx-plan-actions"><Link className="lx-button" to="/kolors-travel-information">Explore NRI Packages <ArrowRight size={17} aria-hidden="true"/></Link><Link className="lx-button lx-button-outline" to="/book">Book Now <ArrowRight size={17} aria-hidden="true"/></Link></div></div></section>
-<section className="lx-section"><div className="lx-container"><div className="lx-section-head"><h2>Patient Stories, Personal Experiences.</h2><div className="lx-arrows"><button type="button" aria-label="Previous patient story" onClick={()=>setQuote((quote-1+testimonials.length)%testimonials.length)}><ChevronLeft size={20}/></button><button type="button" aria-label="Next patient story" onClick={()=>setQuote((quote+1)%testimonials.length)}><ChevronRight size={20}/></button></div></div><figure
+<section className="lx-section"><div className="lx-container"><div className="lx-section-head"><h2>Patient Stories, Personal Experiences.</h2><div className="lx-arrows"><button type="button" aria-label="Previous patient story" onClick={()=>setQuote(current=>(current-1+testimonials.length)%testimonials.length)}><ChevronLeft size={20}/></button><button type="button" aria-label="Next patient story" onClick={()=>setQuote(current=>(current+1)%testimonials.length)}><ChevronRight size={20}/></button></div></div><figure
   className="lx-quote"
+  style={{ touchAction: "pan-y pinch-zoom" }}
   onTouchStart={(event) => {
+    if (event.touches.length !== 1) { quoteTouch.current = null; return; }
     const touch = event.touches[0];
     quoteTouch.current = { x: touch.clientX, y: touch.clientY };
   }}
@@ -99,6 +100,7 @@ const quoteTouch = useRef<{ x: number; y: number } | null>(null);
     if (!start) return;
 
     const touch = event.changedTouches[0];
+    if (!touch) return;
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
 
@@ -112,7 +114,7 @@ const quoteTouch = useRef<{ x: number; y: number } | null>(null);
   onTouchCancel={() => {
     quoteTouch.current = null;
   }}
-><div><div className="lx-stars" aria-label={`${t.rating} out of 5 stars`}>{Array.from({length:t.rating},(_,i)=><Star key={i} size={16} fill="currentColor" aria-hidden="true"/>)}</div><blockquote>{t.text}</blockquote><figcaption><strong>{t.name}</strong><span>{t.location} — {t.treatment}</span></figcaption></div><img src={t.image} alt={t.name} width="400" height="300" loading="lazy"/></figure></div></section>
+><div><div className="lx-stars" aria-label={`${t.rating} out of 5 stars`}>{Array.from({length:t.rating},(_,i)=><Star key={i} size={16} fill="currentColor" aria-hidden="true"/>)}</div><blockquote>{t.text}</blockquote><figcaption><strong>{t.name}</strong><span>{t.location} — {t.treatment}</span></figcaption></div><img draggable={false} style={{ userSelect: "none" }} src={t.image} alt={t.name} width="400" height="300" loading="lazy"/></figure></div></section>
 <section className="lx-section lx-tint lx-journey-section"><div className="lx-container"><div className="lx-heading"><h2>Your Journey with Kolors Luxe</h2><p>From your first enquiry to treatment and ongoing care.</p></div><div className="lx-journey-flow"><h3 className="lx-journey-phase lx-journey-phase--before">Before You Travel</h3><ol className="lx-journey-connected" aria-label="Your eight-step care journey">{journey.map((step,i)=><li className={`lx-journey-step lx-journey-step--${i+1}`} key={step.title}><span className="lx-step-number">{String(i+1).padStart(2,"0")}</span><step.icon size={34} strokeWidth={1.5} aria-hidden="true"/><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol><h3 className="lx-journey-phase lx-journey-phase--after">In India &amp; After Your Visit</h3></div><p className="lx-journey-note">Your care plan and timelines are confirmed following clinical assessment.</p></div></section>
 <section className="lx-section"><div className="lx-container"><div className="lx-section-head"><div><span className="lx-eyebrow lx-video-eyebrow">Video Testimonials</span><h2>Hear Our Customer's Experience</h2></div><div className="lx-arrows"><button type="button" aria-label="Previous videos" onClick={()=>videoTrack.current?.scrollBy({left:-300,behavior:"smooth"})}><ChevronLeft size={20}/></button><button type="button" aria-label="Next videos" onClick={()=>videoTrack.current?.scrollBy({left:300,behavior:"smooth"})}><ChevronRight size={20}/></button></div></div><p className="lx-subtitle">Real stories from real patients who trusted us for safe, advanced, and comfortable care.</p><div className="lx-videos" ref={videoTrack}>{videos.map(v=><StoryVideo key={v.id} item={v} active={activeVideo===v.id} onActivate={()=>setActiveVideo(v.id)}/>)}</div></div></section>
 <section className="lx-section lx-faq-section" id="faqs"><div className="lx-container"><h2 className="lx-title">Frequently Asked Questions.</h2><div className="lx-faq-grid"><nav aria-label="FAQ categories" className="lx-faq-categories"><span className="lx-faq-topics">Browse Topics</span>{categories.map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>{setCategory(c);setAll(false);}}>{c}</button>)}</nav><div className="lx-faq-list">{(all?faqs:faqs.slice(0,5)).map((f,i)=><details key={`${category}-${i}`}><summary>{f.question}</summary><div className="lx-faq-answer">{f.answer}</div></details>)}<div className="lx-faq-bottom">{faqs.length>5&&<button className="lx-more" type="button" onClick={()=>setAll(!all)}>{all?"Show fewer questions":"Show more questions"}{all ? (
@@ -120,4 +122,5 @@ const quoteTouch = useRef<{ x: number; y: number } | null>(null);
 ) : (
   <CircleChevronDown size={20} strokeWidth={1.6} style={{ width: 20, height: 20, flexShrink: 0, display: "block" }} aria-hidden="true" />
 )}</button>}<span className="lx-faq-count">Showing {all?faqs.length:Math.min(5,faqs.length)} of {faqs.length} questions</span></div></div></div></div></section>
-</>}
+</>);
+}
