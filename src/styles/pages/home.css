@@ -4221,3 +4221,12 @@ h6 {
     min-width: 0;
   }
 }
+
+.lx-home .lx-quote {
+  touch-action: pan-y pinch-zoom;
+}
+
+.lx-home .lx-quote img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
