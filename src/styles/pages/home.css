@@ -4113,3 +4113,28 @@ h6 {
   width: 0;
   height: 0;
 }
+
+/* Hide the existing arrow */
+.lx-home .lx-more > span,
+.lx-home .lx-more > svg {
+  display: none !important;
+}
+
+/* Draw a clear chevron */
+.lx-home .lx-more::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-right: 2px solid #704c2e;
+  border-bottom: 2px solid #704c2e;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Point upward when expanded */
+.lx-home .lx-more:has(.lucide-circle-chevron-up)::after,
+.lx-home .lx-more:has(.lucide-chevron-up)::after {
+  transform: rotate(225deg);
+}
