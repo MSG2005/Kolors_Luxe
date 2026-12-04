@@ -4175,3 +4175,49 @@ h6 {
  .lx-home .lx-journey-connected > .lx-journey-step { padding:28px 18px 22px; }
  .lx-home .lx-journey-connected > .lx-journey-step h3 { font-size:20px; }
 }
+/* Single-column treatment plans on mobiles and tablets */
+@media (max-width: 1024px) {
+  .lx-home .lx-tint .lx-four:not(.lx-journey) {
+    grid-template-columns: 1fr;
+  }
+
+  .lx-home .lx-support article,
+  .lx-home .lx-support article:first-child {
+    padding: 0;
+    border: 0;
+  }
+}
+
+/* Enable native touch scrolling for video testimonials */
+.lx-home .lx-videos {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.lx-home .lx-videos::-webkit-scrollbar {
+  display: none;
+}
+
+.lx-home .lx-story {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.lx-home .lx-story-poster {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 1024px) {
+  .lx-home .lx-story {
+    flex: 0 0 72%;
+    max-width: 290px;
+    min-width: 0;
+  }
+}
