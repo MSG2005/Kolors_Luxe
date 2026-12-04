@@ -9,6 +9,12 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const path = location.pathname.replace(/\/$/, "") || "/";
+  const bodyGlowHero = path === "/kolors-body-glow";
+  useEffect(() => {
+    if (bodyGlowHero) document.documentElement.dataset.bodyGlowHeader = "true";
+    else delete document.documentElement.dataset.bodyGlowHeader;
+    return () => { delete document.documentElement.dataset.bodyGlowHeader; };
+  }, [bodyGlowHero]);
   const overlayHero = path === "/" || path === "/kolors-hair-care";
   useEffect(() => {
     const handle = () => setScrolled(scrollY > 24);
@@ -28,22 +34,18 @@ export default function Header() {
   }, []);
   const light = !overlayHero || scrolled || open;
   return (
-    <header className={`site-header ${light ? "is-solid" : "is-overlay"}`}>
+    <header className={`site-header ${light ? "is-solid" : "is-overlay"} ${bodyGlowHero ? "body-glow-header" : ""} ${bodyGlowHero && !scrolled && !open ? "body-glow-header--clear" : ""}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
       <div className="site-header-inner">
-        <Link to="/" className="brand-link" aria-label="Kolors Luxe homepage">
-          {light ? (
-            <Logo footer={false} />
-          ) : (
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "128px", maxWidth: "100%", padding: "5px 8px", backgroundColor: "#ffffff", borderRadius: "6px", overflow: "hidden" }}>
-              <video src="/media/brand/logo-transparent.webm"
-                autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}
-                style={{ display: "block", width: "100%", height: "62px", objectFit: "contain", backgroundColor: "#ffffff" }}
-              />
-            </span>
-          )}
+        <Link
+          to="/"
+          className="brand-link"
+          aria-label="Kolors Luxe homepage"
+          style={path === "/" ? { background: "#FBFAF9", borderRadius: "6px", padding: "6px 10px" } : undefined}
+        >
+          <Logo footer={path === "/" ? false : !light} />
         </Link>
         <nav className="desktop-navigation" aria-label="Main navigation">
           {site.navigation.map((item) => (

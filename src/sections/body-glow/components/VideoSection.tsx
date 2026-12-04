@@ -1,6 +1,6 @@
-import media from "@/config/media.json";
-import { useRef, useState } from "react";
-import type { SyntheticEvent } from "react";
+import { Check, Play } from "lucide-react";
+import { useState } from "react";
+import "../../../styles/pages/body-glow.css";
 
 const benefits = [
   "Personalized weight loss assessment",
@@ -8,153 +8,42 @@ const benefits = [
   "Healthy inch loss and body transformation",
 ];
 
-function VideoSection() {
-  const [videoError, setVideoError] = useState<string>("");
-
-  const mainVideoRef = useRef<HTMLVideoElement>(null);
-  const backgroundVideoRef = useRef<HTMLVideoElement>(null);
-
-  const videoPath = media["body-glow"].video;
-
-  const syncBackgroundVideo = () => {
-    const mainVideo = mainVideoRef.current;
-    const backgroundVideo = backgroundVideoRef.current;
-
-    if (!mainVideo || !backgroundVideo) return;
-
-    if (Math.abs(backgroundVideo.currentTime - mainVideo.currentTime) > 0.15) {
-      backgroundVideo.currentTime = mainVideo.currentTime;
-    }
-
-    backgroundVideo.playbackRate = mainVideo.playbackRate;
-  };
-
-  const handlePlay = async () => {
-    const backgroundVideo = backgroundVideoRef.current;
-
-    if (!backgroundVideo) return;
-
-    syncBackgroundVideo();
-
-    try {
-      await backgroundVideo.play();
-    } catch (error) {
-      console.error("Background video could not play:", error);
-    }
-  };
-
-  const handlePause = () => {
-    backgroundVideoRef.current?.pause();
-  };
-
-  const handleEnded = () => {
-    const backgroundVideo = backgroundVideoRef.current;
-
-    if (!backgroundVideo) return;
-
-    backgroundVideo.pause();
-    backgroundVideo.currentTime = 0;
-  };
-
-  const handleVideoError = (event: SyntheticEvent<HTMLVideoElement>) => {
-    const videoElement = event.currentTarget;
-    const error = videoElement.error;
-
-    console.error("Requested video:", videoElement.currentSrc);
-    console.error("Video error code:", error?.code);
-    console.error("Video error message:", error?.message);
-
-    if (error?.code === 2) {
-      setVideoError("Video file was not found. Check the path and filename.");
-      return;
-    }
-
-    if (error?.code === 3 || error?.code === 4) {
-      setVideoError(
-        "The video format is unsupported. Convert it to H.264 MP4 with AAC audio.",
-      );
-      return;
-    }
-
-    setVideoError("Video failed to load.");
-  };
+export default function VideoSection() {
+  const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="weight-loss-video-section mobile-padding">
-      <div className="container">
-        <div className="weight-loss-grid">
-          <div className="weight-loss-video-column">
-            <div className="weight-loss-video-wrapper">
-              {/* Blurred background video */}
-              <img
-                width="540"
-                height="960"
-                className="weight-loss-video-background"
-                src={media["body-glow"].poster}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
-              />
-
-              {/* Main complete video */}
-              <video
-                ref={mainVideoRef}
-                poster={media["body-glow"].poster}
-                aria-label="Treatment overview video"
-                className="weight-loss-video"
-                src={videoPath}
-                controls
-                preload="none"
-                playsInline
-                onLoadedMetadata={() => {
-                  setVideoError("");
-                  syncBackgroundVideo();
-                }}
-                onPlay={handlePlay}
-                onPause={handlePause}
-                onSeeking={syncBackgroundVideo}
-                onSeeked={syncBackgroundVideo}
-                onTimeUpdate={syncBackgroundVideo}
-                onRateChange={syncBackgroundVideo}
-                onEnded={handleEnded}
-                onError={handleVideoError}
-              >
-                Your browser does not support HTML video.
-              </video>
-
-              {videoError && (
-                <div className="video-error-message">
-                  <p>{videoError}</p>
-                </div>
-              )}
-            </div>
+    <section className="luxe-care-video" aria-labelledby="luxe-care-video-title">
+      <div className="luxe-care-video__inner">
+        <div className="luxe-care-video__card">
+          <div className="luxe-care-video__frame">
+            {playing ? (
+              <iframe className="luxe-care-video__player"
+                src="https://www.youtube-nocookie.com/embed/GZax5ImXzMg?autoplay=1&rel=0&playsinline=1"
+                title="Kolors guided weight loss care — YouTube video"
+                width="315" height="560"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen />
+            ) : (
+              <button className="luxe-care-video__preview" type="button"
+                aria-label="Play Kolors guided weight loss care video" onClick={() => setPlaying(true)}>
+                <img src="https://i.ytimg.com/vi/GZax5ImXzMg/hqdefault.jpg"
+                  alt="Kolors guided weight loss care video thumbnail" width="480" height="360"
+                  loading="lazy" decoding="async" />
+                <span className="luxe-care-video__play"><Play size={24} fill="currentColor" aria-hidden="true" /></span>
+                <span className="luxe-care-video__watch"><Play size={13} fill="currentColor" aria-hidden="true" />Watch Story</span>
+              </button>
+            )}
           </div>
-
-          <div className="weight-loss-content">
-            <h2 className="mobile-heading weight-loss-title">
-              Transform Your Body With Guided Weight Loss Care
-            </h2>
-
-            <p className="weight-loss-description">
-              Watch how Kolors weight loss programs help people reduce weight
-              with expert guidance, personalized plans, and consistent support
-              for long-term healthy results.
-            </p>
-
-            <ul className="weight-loss-benefits">
-              {benefits.map((benefit) => (
-                <li key={benefit}>
-                  <span className="benefit-icon">✓</span>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        </div>
+        <div className="luxe-care-video__copy">
+          <h2 id="luxe-care-video-title">Transform Your Body With Guided Weight Loss Care</h2>
+          <p>Watch how Kolors weight loss programs help people reduce weight with expert guidance, personalized plans, and consistent support for long-term healthy results.</p>
+          <ul>
+            {benefits.map((benefit) => <li key={benefit}><span className="luxe-care-video__check"><Check size={18} aria-hidden="true" /></span><span>{benefit}</span></li>)}
+          </ul>
         </div>
       </div>
     </section>
   );
 }
-
-export default VideoSection;

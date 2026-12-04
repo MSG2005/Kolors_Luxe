@@ -1,4 +1,5 @@
 import { CheckCircle2, Heart, Shield } from "lucide-react";
+import "../../../styles/pages/body-glow.css";
 
 const benefits = [
   {
@@ -27,84 +28,38 @@ const benefits = [
   },
 ];
 
+const metrics = [
+  { value: "98%", label: "Client Satisfaction Rate" },
+  { value: "50+", label: "Treatment Options" },
+  { value: "24/7", label: "Support Available" },
+];
+
 const BenefitsSection = () => {
   return (
-    <section className="py-24 bg-background sec_padding">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Content */}
-          <div className="space-y-8 animate-fade-up">
-            <div>
-              <span className="inline-block px-4 py-2 bg-beaver-light text-secondary rounded-full text-sm font-medium mb-4">
-                Benefits
-              </span>
-              <h2 className="mobile-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-                Benefits of Choosing Kolors
-              </h2>
-              <p className="text-lg">
-                We're committed to helping you achieve your weight loss goals
-                with the highest standards of care.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              {benefits.map((benefit, index) => (
-                <div
-                  key={benefit.title}
-                  className="flex gap-4 animate-fade-up"
-                  style={{ animationDelay: `${index * 100 + 200}ms` }}
-                >
-                  <div
-                    className={`w-12 h-12 ${benefit.color} rounded-xl flex items-center justify-center flex-shrink-0`}
-                  >
-                    <benefit.icon className={`w-6 h-6 ${benefit.iconColor}`} />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-foreground mb-1">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-muted-foreground">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Decorative visual */}
-          <div className="relative animate-fade-up animation-delay-300">
-            <div className="relative bg-gradient-primary rounded-3xl p-8 md:p-12">
-              <div className="absolute inset-0 bg-card/10 rounded-3xl backdrop-blur-sm" />
-              <div className="relative space-y-6 text-primary-foreground">
-                <div className="text-center">
-                  <p className="mobile-heading text-6xl md:text-7xl font-bold mb-2">
-                    98%
-                  </p>
-                  <p className="text-xl opacity-90">Client Satisfaction Rate</p>
-                </div>
-                <div className="w-full h-px bg-primary-foreground/20" />
-                <div className="grid grid-cols-2 gap-6 text-center">
-                  <div>
-                    <p className="mobile-heading text-3xl md:text-4xl font-bold">
-                      50+
-                    </p>
-                    <p className="text-sm opacity-90">Treatment Options</p>
-                  </div>
-                  <div>
-                    <p className="mobile-heading text-3xl md:text-4xl font-bold">
-                      24/7
-                    </p>
-                    <p className="text-sm opacity-90">Support Available</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {/* Decorative blobs */}
-            <div className="absolute -top-6 -right-6 w-24 h-24 bg-beaver-light rounded-full blur-2xl opacity-60" />
-            <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-mud-brown-light rounded-full blur-2xl opacity-60" />
-          </div>
+    <section className="luxe-benefits" aria-labelledby="luxe-benefits-title">
+      <div className="luxe-benefits__container">
+        <div className="luxe-benefits__heading">
+          <span className="luxe-benefits__eyebrow">Benefits</span>
+          <h2 id="luxe-benefits-title">Benefits of Choosing Kolors</h2>
+          <p>We're committed to helping you achieve your weight loss goals with the highest standards of care.</p>
         </div>
+        <div className="luxe-benefits__grid">
+          {benefits.map((benefit) => (
+            <div className="luxe-benefits__item" key={benefit.title}>
+              <div className="luxe-benefits__icon"><benefit.icon size={25} strokeWidth={1.6} aria-hidden="true" /></div>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.description}</p>
+            </div>
+          ))}
+        </div>
+        <dl className="luxe-benefits__metrics" aria-label="Kolors service metrics">
+          {metrics.map((metric) => (
+            <div className="luxe-benefits__metric" key={metric.label}>
+              <dt>{metric.label}</dt>
+              <dd>{metric.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
