@@ -1,0 +1,25 @@
+/* src/components/Tabs.css */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px; /* Add some margin at the bottom */
+}
+
+.tab {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  border-radius: 0.375rem; /* Rounded corners */
+  background-color: #f0f0f0; /* Light gray background */
+  transition: background-color 0.3s ease;
+}
+
+.tab:hover {
+  background-color: #ff6f61; /* Hover color */
+}
+
+.tab.active {
+  background-color: #ff6f61; /* Active tab color */
+  color: white; /* Active tab text color */
+}

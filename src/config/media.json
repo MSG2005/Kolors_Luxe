@@ -1,0 +1,23 @@
+{
+  "home": {
+    "hero": "/media/home/hero-clinic.webp",
+    "video": "/media/home/homepage-video.mp4",
+    "poster": "/media/home/homepage-video.jpg",
+    "heroMobile": "/media/home/hero-clinic-mobile.webp"
+  },
+  "body-glow": {
+    "hero": "/media/body-glow/hero-image.webp",
+    "video": "/media/body-glow/weightloss-video.mp4",
+    "poster": "/media/body-glow/weightloss-video.jpg"
+  },
+  "glow-hub": {
+    "hero": "/media/glow-hub/hero-skin-treatment.webp",
+    "video": "/media/glow-hub/skin-video.mp4",
+    "poster": "/media/glow-hub/skin-video.jpg"
+  },
+  "hair-care": {
+    "hero": "/media/hair-care/hero-hair.webp",
+    "video": "/media/hair-care/hair-tansplantation-video.mp4",
+    "poster": "/media/hair-care/hair-tansplantation-video.jpg"
+  }
+}

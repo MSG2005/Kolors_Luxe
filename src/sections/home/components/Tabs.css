@@ -1,0 +1,38 @@
+/* src/components/Tabs.css */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tab {
+  cursor: pointer;
+  padding: 10px;
+  font-size: 18px;
+  border-radius: 5px;
+  background-color: #644020 !important; /* Default background color */
+  color: #fff !important;
+}
+
+.tab:hover {
+  background-color: #644020; /* Hover background color */
+  color: #fff !important;
+}
+
+.tab.active {
+  background-color: #644020; /* Active tab background */
+  color: #fff !important; /* Active tab text color */
+}
+
+/* Additional styling for FAQ section */
+.faq-item {
+  cursor: pointer;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.faq-item:hover {
+  background-color: #644020;
+}
