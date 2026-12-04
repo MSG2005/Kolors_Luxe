@@ -1,3 +1,4 @@
+import "@/styles/pages/hair-care.css";
 import Navbar from "@/components/layout/Header";
 import HeroSection from "@/sections/hair-care/components/HeroSection";
 import WhyChooseSection from "@/sections/hair-care/components/WhyChooseSection";
@@ -9,7 +10,7 @@ import Footer from "@/components/layout/Footer";
 
 const Index = () => {
   return (
-    <main className="min-h-screen">
+    <div className="hp-page">
       <Navbar />
       <HeroSection />
       <WhyChooseSection />
@@ -18,7 +19,7 @@ const Index = () => {
       <BeforeAfterSection />
 
       <Footer />
-    </main>
+    </div>
   );
 };
 

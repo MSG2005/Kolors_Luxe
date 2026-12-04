@@ -1,160 +1,79 @@
+import { useState } from "react";
+import { Check, Play } from "lucide-react";
 import media from "@/config/media.json";
-import { useRef, useState } from "react";
-import type { SyntheticEvent } from "react";
+import "../../../styles/pages/glow-hub.css";
 
-const benefits = [
+const VIDEO_ID = "c8ceEoQi1lU";
+const points = [
   "Personalized skin analysis and treatment planning",
   "Expert care for dullness, uneven tone, and texture",
   "Support for healthier, smoother, and radiant-looking skin",
 ];
 
-function VideoSection() {
-  const [videoError, setVideoError] = useState<string>("");
-
-  const mainVideoRef = useRef<HTMLVideoElement>(null);
-  const backgroundVideoRef = useRef<HTMLVideoElement>(null);
-
-  const videoPath = media["glow-hub"].video;
-
-  const syncBackgroundVideo = () => {
-    const mainVideo = mainVideoRef.current;
-    const backgroundVideo = backgroundVideoRef.current;
-
-    if (!mainVideo || !backgroundVideo) return;
-
-    if (Math.abs(backgroundVideo.currentTime - mainVideo.currentTime) > 0.15) {
-      backgroundVideo.currentTime = mainVideo.currentTime;
-    }
-
-    backgroundVideo.playbackRate = mainVideo.playbackRate;
-  };
-
-  const handlePlay = async () => {
-    const backgroundVideo = backgroundVideoRef.current;
-
-    if (!backgroundVideo) return;
-
-    syncBackgroundVideo();
-
-    try {
-      await backgroundVideo.play();
-    } catch (error) {
-      console.error("Background video could not play:", error);
-    }
-  };
-
-  const handlePause = () => {
-    backgroundVideoRef.current?.pause();
-  };
-
-  const handleEnded = () => {
-    const backgroundVideo = backgroundVideoRef.current;
-
-    if (!backgroundVideo) return;
-
-    backgroundVideo.pause();
-    backgroundVideo.currentTime = 0;
-  };
-
-  const handleVideoError = (event: SyntheticEvent<HTMLVideoElement>) => {
-    const videoElement = event.currentTarget;
-    const error = videoElement.error;
-
-    console.error("Requested video:", videoElement.currentSrc);
-    console.error("Video error code:", error?.code);
-    console.error("Video error message:", error?.message);
-
-    if (error?.code === 2) {
-      setVideoError("Video file was not found. Check the path and filename.");
-      return;
-    }
-
-    if (error?.code === 3 || error?.code === 4) {
-      setVideoError(
-        "The video format is unsupported. Convert it to H.264 MP4 with AAC audio.",
-      );
-      return;
-    }
-
-    setVideoError("Video failed to load.");
-  };
+export default function VideoSection() {
+  const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="weight-loss-video-section">
-      <div className="container mobile-padding">
-        <div className="weight-loss-grid">
-          <div className="weight-loss-video-column">
-            <div className="weight-loss-video-wrapper">
-              {/* Blurred background video */}
-              <img
-                width="540"
-                height="960"
-                className="weight-loss-video-background"
-                src={media["glow-hub"].poster}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                aria-hidden="true"
+    <section className="gh-section">
+      <div className="gh-container gh-video-grid">
+        <div className="gh-video-column">
+          <div className="gh-video-frame">
+            {playing ? (
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1`}
+                title="Kolors skin care patient story"
+                width="315"
+                height="560"
+                style={{ display: "block", width: "100%", height: "100%", border: 0 }}
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
               />
-
-              {/* Main complete video */}
-              <video
-                ref={mainVideoRef}
-                poster={media["glow-hub"].poster}
-                aria-label="Treatment overview video"
-                className="weight-loss-video"
-                src={videoPath}
-                controls
-                preload="none"
-                playsInline
-                onLoadedMetadata={() => {
-                  setVideoError("");
-                  syncBackgroundVideo();
-                }}
-                onPlay={handlePlay}
-                onPause={handlePause}
-                onSeeking={syncBackgroundVideo}
-                onSeeked={syncBackgroundVideo}
-                onTimeUpdate={syncBackgroundVideo}
-                onRateChange={syncBackgroundVideo}
-                onEnded={handleEnded}
-                onError={handleVideoError}
-              >
-                Your browser does not support HTML video.
-              </video>
-
-              {videoError && (
-                <div className="video-error-message">
-                  <p>{videoError}</p>
-                </div>
-              )}
-            </div>
+            ) : (
+              <>
+                <img
+                  src={media["glow-hub"].poster}
+                  alt="Kolors skin care patient story thumbnail"
+                  width="540"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                  style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+                />
+                <button
+                  className="gh-video-cover"
+                  type="button"
+                  onClick={() => setPlaying(true)}
+                  aria-label="Play skin care patient story"
+                >
+                  <span className="gh-play">
+                    <Play size={25} fill="currentColor" aria-hidden="true" />
+                  </span>
+                  <span className="gh-watch">
+                    <Play size={12} fill="currentColor" aria-hidden="true" /> Watch Story
+                  </span>
+                </button>
+              </>
+            )}
           </div>
-
-          <div className="weight-loss-content">
-            <h2 className="mobile-heading weight-loss-title">
-              Reveal Healthier, Brighter Skin With Expert Care
-            </h2>
-
-            <p className="weight-loss-description">
-              Discover personalized skin treatments designed to improve texture,
-              clarity, hydration, and overall skin health with expert guidance
-              and consistent care.
-            </p>
-
-            <ul className="weight-loss-benefits">
-              {benefits.map((benefit) => (
-                <li key={benefit}>
-                  <span className="benefit-icon">✓</span>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        </div>
+        <div className="gh-video-copy">
+          <h2>Reveal Healthier,<br />Brighter Skin<br />With Expert Care</h2>
+          <p>
+            Discover personalized skin treatments designed to improve texture,
+            clarity, hydration, and overall skin health with expert guidance
+            and consistent care.
+          </p>
+          <ul>
+            {points.map((point) => (
+              <li key={point}>
+                <Check size={17} aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
   );
 }
-
-export default VideoSection;

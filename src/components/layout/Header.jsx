@@ -9,13 +9,23 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const path = location.pathname.replace(/\/$/, "") || "/";
+  const homeHero = path === "/";
+  const travelHero = path === "/kolors-travel-information";
+  useEffect(()=>{if(travelHero)document.documentElement.dataset.travelHero="true";else delete document.documentElement.dataset.travelHero;return()=>{delete document.documentElement.dataset.travelHero;};},[travelHero]);
+  const hairCareHero = path === "/kolors-hair-care";
+  const glowHubHero = path === "/kolors-glow-hub";
+  useEffect(() => {
+    if(glowHubHero) document.documentElement.dataset.glowHubHeader="true";
+    else delete document.documentElement.dataset.glowHubHeader;
+    return () => {delete document.documentElement.dataset.glowHubHeader;};
+  },[glowHubHero]);
   const bodyGlowHero = path === "/kolors-body-glow";
   useEffect(() => {
     if (bodyGlowHero) document.documentElement.dataset.bodyGlowHeader = "true";
     else delete document.documentElement.dataset.bodyGlowHeader;
     return () => { delete document.documentElement.dataset.bodyGlowHeader; };
   }, [bodyGlowHero]);
-  const overlayHero = path === "/" || path === "/kolors-hair-care";
+  const overlayHero = false;
   useEffect(() => {
     const handle = () => setScrolled(scrollY > 24);
     handle();
@@ -34,7 +44,7 @@ export default function Header() {
   }, []);
   const light = !overlayHero || scrolled || open;
   return (
-    <header className={`site-header ${light ? "is-solid" : "is-overlay"} ${bodyGlowHero ? "body-glow-header" : ""} ${bodyGlowHero && !scrolled && !open ? "body-glow-header--clear" : ""}`}>
+    <header className={`site-header ${light ? "is-solid" : "is-overlay"} ${bodyGlowHero ? "body-glow-header" : ""} ${glowHubHero ? "glow-hub-header" : ""} ${hairCareHero ? "hair-care-header" : ""} ${travelHero ? "travel-header" : ""} ${homeHero ? "homepage-header" : ""} ${homeHero && !scrolled && !open ? "homepage-header--clear" : ""} ${travelHero && !scrolled && !open ? "travel-header--clear" : ""} ${hairCareHero && !scrolled && !open ? "hair-care-header--clear" : ""} ${glowHubHero && !scrolled && !open ? "glow-hub-header--clear" : ""} ${bodyGlowHero && !scrolled && !open ? "body-glow-header--clear" : ""}`}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -43,7 +53,7 @@ export default function Header() {
           to="/"
           className="brand-link"
           aria-label="Kolors Luxe homepage"
-          style={path === "/" ? { background: "#FBFAF9", borderRadius: "6px", padding: "6px 10px" } : undefined}
+          style={path === "/" ? { background: "transparent", padding: 0 } : undefined}
         >
           <Logo footer={path === "/" ? false : !light} />
         </Link>

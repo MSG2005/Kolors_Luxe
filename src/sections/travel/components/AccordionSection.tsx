@@ -1,11 +1,5 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Plane, Home, Globe, Stethoscope, FileText } from "lucide-react";
-
+import { useRef, useState } from "react";
+import { Plane, Home, Globe, Stethoscope, FileText, Check, ChevronRight } from "lucide-react";
 const accordionData = [
   {
     id: "visa",
@@ -65,54 +59,44 @@ const accordionData = [
   },
 ];
 
-const AccordionSection = () => {
+export default function AccordionSection() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const selected = accordionData[active];
+  const Icon = selected.icon;
   return (
-    <section className="py-20 bg-background">
-      <div className="container px-4">
-        <div className="max-w-3xl mx-auto">
-          <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground text-center mb-12">
-            What's Included in Your Journey
-          </h3>
-
-          <Accordion type="single" collapsible className="space-y-4">
-            {accordionData.map((item) => (
-              <AccordionItem
-                key={item.id}
-                value={item.id}
-                className="border border-border rounded-xl overflow-hidden bg-card shadow-soft data-[state=open]:shadow-card transition-shadow"
-              >
-                <AccordionTrigger className="px-6 py-5 hover:no-underline hover:bg-secondary/30 transition-colors group">
-                  <div className="flex items-center gap-4">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                      <item.icon className="w-6 h-6 text-primary" />
-                    </div>
-                    <span className="font-display text-lg font-semibold text-foreground text-left">
-                      {item.title}
-                    </span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
-                  <div className="pl-16 pt-2">
-                    <ul className="space-y-3">
-                      {item.content.map((point, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-3 text-muted-foreground"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
+    <section className="tp-section tp-inclusions" aria-labelledby="tp-journey-title">
+      <div className="tp-container">
+        <div className="tp-heading"><h2 id="tp-journey-title">What's Included in Your Journey</h2></div>
+        <div className="tp-journey-layout">
+          <div className="tp-journey-tabs" role="tablist" aria-label="Journey services" aria-orientation="vertical">
+            {accordionData.map((item, index) => (
+              <button key={item.id} type="button" role="tab" id={`journey-tab-${item.id}`}
+                aria-selected={active === index} aria-controls={`journey-panel-${item.id}`}
+                tabIndex={active === index ? 0 : -1}
+                ref={el => { tabs.current[index] = el; }}
+                onClick={() => setActive(index)}
+                onKeyDown={event => {
+                  let next = index;
+                  if (event.key === "ArrowDown") next = (index + 1) % accordionData.length;
+                  else if (event.key === "ArrowUp") next = (index - 1 + accordionData.length) % accordionData.length;
+                  else if (event.key === "Home") next = 0;
+                  else if (event.key === "End") next = accordionData.length - 1;
+                  else return;
+                  event.preventDefault(); setActive(next); tabs.current[next]?.focus();
+                }}>
+                <item.icon size={24} strokeWidth={1.5} aria-hidden="true" />
+                <span>{item.title}</span><ChevronRight size={18} aria-hidden="true" />
+              </button>
             ))}
-          </Accordion>
+          </div>
+          <div className="tp-journey-panel" role="tabpanel" id={`journey-panel-${selected.id}`}
+            aria-labelledby={`journey-tab-${selected.id}`} tabIndex={0}>
+            <div className="tp-journey-panel-heading"><span><Icon size={28} strokeWidth={1.5} aria-hidden="true" /></span><h3>{selected.title}</h3></div>
+            <ul>{selected.content.map(point => <li key={point}><Check size={19} strokeWidth={1.7} aria-hidden="true" /><span>{point}</span></li>)}</ul>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default AccordionSection;
+}

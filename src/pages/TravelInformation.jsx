@@ -1,3 +1,4 @@
+import "@/styles/pages/travel.css";
 import Header from "@/components/layout/Header";
 import HeroSection from "@/sections/travel/components/HeroSection";
 import PackagesOverview from "@/sections/travel/components/PackagesOverview";
@@ -11,7 +12,7 @@ import Footer from "@/components/layout/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="tp-page">
       <Header />
       <main>
         <HeroSection />

@@ -1,3 +1,4 @@
+import "@/styles/pages/glow-hub.css";
 import Navbar from "@/components/layout/Header";
 import HeroSection from "@/sections/glow-hub/components/HeroSection";
 import WhyChooseSection from "@/sections/glow-hub/components/WhyChooseSection";
@@ -8,7 +9,7 @@ import Footer from "@/components/layout/Footer";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="gh-page">
       <Navbar />
       <HeroSection />
       <WhyChooseSection />
@@ -19,7 +20,7 @@ const Index = () => {
       <TestimonialsSection />
 
       <Footer />
-    </main>
+    </div>
   );
 };
 
