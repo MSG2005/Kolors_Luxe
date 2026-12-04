@@ -4102,39 +4102,76 @@ h6 {
 .lx-home .lx-journey-note{text-align:center;margin:24px 0 0;font-size:12px}
 @media(max-width:900px){.lx-home .lx-journey-flow{padding-right:0}.lx-home .lx-journey-connected{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.lx-home .lx-journey-step--5,.lx-home .lx-journey-step--6,.lx-home .lx-journey-step--7,.lx-home .lx-journey-step--8{grid-row:auto;grid-column:auto}.lx-home .lx-journey-connected::after,.lx-home .lx-journey-step::after{display:none}.lx-home .lx-journey-phase--after{position:static;transform:none;margin:22px 0 0}.lx-home .lx-journey-phase--before{margin-bottom:20px}.lx-home .lx-journey-phase--after{display:none}}
 @media(max-width:560px){.lx-home .lx-journey-connected{grid-template-columns:1fr;gap:20px}.lx-home .lx-journey-step{grid-template-rows:auto auto auto;padding:28px 24px 24px;gap:12px}.lx-home .lx-journey-step h3{font-size:22px}.lx-home .lx-journey-step:nth-child(-n+7)::after{display:block;content:'↓';top:calc(100% + 1px);left:50%;right:auto;width:20px;height:20px;transform:translateX(-50%);font-size:20px}.lx-home .lx-journey-phase{font-size:10px;letter-spacing:.13em}}
-/* Hide the scrollbar while keeping swipe and arrow navigation */
-.lx-home .lx-videos {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
 
-.lx-home .lx-videos::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+/* Mobile/tablet: one chronological vertical flow, arrows outside cards. */
+@media (max-width:900px) {
+ .lx-home .lx-journey-flow { padding-right:0; }
+ .lx-home .lx-journey-connected {
+   display:flex;
+   flex-direction:column;
+   gap:36px;
+   max-width:580px;
+   margin:0 auto;
+   padding:0;
+   overflow:visible;
+ }
+ .lx-home .lx-journey-connected::after { display:none; }
+ .lx-home .lx-journey-connected > .lx-journey-step {
+   position:relative;
+   display:grid;
+   grid-template-columns:1fr;
+   grid-template-rows:auto auto auto;
+   gap:12px;
+   width:100%;
+   min-height:0;
+   margin:0;
+   padding:28px 22px 24px;
+   overflow:visible;
+   order:initial;
+ }
+ .lx-home .lx-journey-connected > .lx-journey-step h3 { margin:0; font-size:22px; }
+ .lx-home .lx-journey-connected > .lx-journey-step p { margin:0; max-width:380px; font-size:13px; }
+ .lx-home .lx-journey-connected > .lx-journey-step:not(:last-child)::after {
+   content:'';
+   display:block;
+   position:absolute;
+   top:auto;
+   bottom:-25px;
+   left:50%;
+   right:auto;
+   width:10px;
+   height:10px;
+   margin:0;
+   padding:0;
+   border:0;
+   border-right:1.5px solid #9D795F;
+   border-bottom:1.5px solid #9D795F;
+   transform:translateX(-50%) rotate(45deg);
+   background:none;
+   pointer-events:none;
+ }
+ .lx-home .lx-journey-connected > .lx-journey-step:not(:last-child)::before {
+   content:'';
+   display:block;
+   position:absolute;
+   left:50%;
+   bottom:-25px;
+   width:1.5px;
+   height:23px;
+   transform:translateX(-50%);
+   background:#9D795F;
+   pointer-events:none;
+ }
+ .lx-home .lx-journey-connected > .lx-journey-step:last-child::after,
+ .lx-home .lx-journey-connected > .lx-journey-step:last-child::before { display:none; }
+ .lx-home .lx-journey-phase--after { display:none; }
+ .lx-home .lx-journey-phase--before { margin-bottom:22px; }
+ .lx-home .lx-journey-phase--before { font-size:0;letter-spacing:0;gap:0; }
+ .lx-home .lx-journey-phase--before::before,
+ .lx-home .lx-journey-phase--before::after { display:none; }
+ .lx-home .lx-journey-note { max-width:580px;margin:22px auto 0; }
 }
-
-/* Hide the existing arrow */
-.lx-home .lx-more > span,
-.lx-home .lx-more > svg {
-  display: none !important;
-}
-
-/* Draw a clear chevron */
-.lx-home .lx-more::after {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  margin-left: 6px;
-  border-right: 2px solid #704c2e;
-  border-bottom: 2px solid #704c2e;
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
-
-/* Point upward when expanded */
-.lx-home .lx-more:has(.lucide-circle-chevron-up)::after,
-.lx-home .lx-more:has(.lucide-chevron-up)::after {
-  transform: rotate(225deg);
+@media (max-width:380px) {
+ .lx-home .lx-journey-connected > .lx-journey-step { padding:28px 18px 22px; }
+ .lx-home .lx-journey-connected > .lx-journey-step h3 { font-size:20px; }
 }
